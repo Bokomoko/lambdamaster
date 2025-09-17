@@ -1,0 +1,13 @@
+[project]
+name = "lambdamaster"
+version = "0.1.0"
+description = "Alexa Skills development with AWS Lambda"
+requires-python = ">=3.8"
+dependencies = [
+    "boto3",
+    "ask-sdk-core",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
