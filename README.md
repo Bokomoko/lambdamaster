@@ -4,21 +4,25 @@ Python-based Alexa Skills development using AWS Lambda and uv package manager.
 
 ## Setup
 
-### 1. AWS IAM Setup
-```bash
-./setup-lambda-alexa-user.sh
-```
+### 1. AWS Profile & Permissions
 
-Creates IAM user `joao.eurico` with Lambda and Alexa development permissions.
+This repository assumes you already have an IAM user/role authorized by your organization and a local AWS profile configured. Do not create users from this project.
+
+See `docs/aws-dev-profile-and-policy.md` to:
+
+- configure your `~/.aws/credentials`/`~/.aws/config` profile (e.g., `alexa-dev`)
+- apply a minimal policy for developing and deploying Lambda functions used by Alexa
 
 ### 2. Python Environment
+
 ```bash
 uv init
 uv add boto3 ask-sdk-core
 ```
 
 ### 3. Project Structure
-```
+
+```text
 lambdamaster/
 ├── src/           # Python source code
 ├── skills/        # Alexa skill definitions
@@ -34,7 +38,5 @@ lambdamaster/
 - **Deployment**: AWS CLI + Lambda functions
 
 ## IAM Permissions
-- Lambda: Full access
-- Alexa: Skills development
-- CloudWatch: Logs access
-- IAM: Role management for Lambda execution
+
+Refer to `docs/aws-dev-profile-and-policy.md` for a minimal, scoped developer policy and the recommended Lambda execution role. Avoid wildcard ("*") resources where possible.
